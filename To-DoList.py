@@ -11,9 +11,13 @@ def show_menu():
     print("5. EXIT")
  
 def add_task():
-    task = input("Enter a New Task:")
-    tasks.append(task)
-    print("Task Added Successfully.")
+    task = input("Enter a Add Task:")
+    if not task:
+        print("Task cannot be empty!")
+
+    else:    
+        tasks.append(task)
+        print("Task Added Successfully.")
 
 def view_task():
     if not tasks:
@@ -24,35 +28,50 @@ def view_task():
             print("Task:",task)
 
 def update_task():
-    old_task = input("Enter Task to update:")
-    new_task = input("Enter New Task:")
-
     if not tasks:
         print("No Tasks Found.")
+        return
+    
+    old_task = input("Enter Task to Old:")
 
-    else:
-        for task in tasks:
-            if task.lower() == old_task.lower():
-                index = tasks.index(task)
-                tasks[index] = new_task
-                print("Task updated successfully!")
-                break
+    if not old_task:
+        print("Old-Task Cannot be empty!")
+
+    else:    
+        new_task = input("Enter New Task:")
+        if not new_task:
+            print("New-Task cannot be empty!")
 
         else:
-            print("Task not found.")
+            for task in tasks:
+                if task.lower() == old_task.lower():
+                    index = tasks.index(task)
+                    tasks[index] = new_task
+                    print("Task updated successfully!")
+                    break
+
+            else:
+                print("Task not found.")
 
 def delete_task():
     delete_task = input("Enter Task to Delete.")
+    if not delete_task:
+        print("Delete-Task cannot be empty!")
 
-    if not tasks:
-        print("No Tasks Found .")
+    else:    
+        if not tasks:
+            print("No Tasks Found .")
 
-    else:
-        for task in tasks:
-            if task.lower() == delete_task.lower():
-                tasks.remove(task)    
-                print("Task Deleted successfully!")
-                break
+        else:
+            for task in tasks:
+                if task.lower() == delete_task.lower():
+                    tasks.remove(task)    
+                    print("Task Deleted successfully!")
+                    break
+            else:
+                print("Task not found.")        
+
+
 while True:  
     show_menu() 
   
