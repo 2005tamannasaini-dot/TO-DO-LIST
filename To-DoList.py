@@ -24,8 +24,9 @@ def view_task():
         print("NO Found Task.")
     else:
         print("===Your Tasks===")
-        for task in tasks:
-            print("Task:",task)
+        for index, task in enumerate(tasks, start=1):
+            print(f"\n{index}. {task}")
+            
 
 def update_task():
     if not tasks:
