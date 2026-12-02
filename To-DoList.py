@@ -32,11 +32,10 @@ def update_task():
     if not tasks:
         print("No Tasks Found.")
         return
-    
-    old_task = input("Enter Task to Old:")
 
-    if not old_task:
-        print("Old-Task Cannot be empty!")
+    task_number = int(input("Enter task number to update:"))  
+    if task_number < 1 or task_number > len(tasks):
+        print("Invalid! Number Choice.")   
 
     else:    
         new_task = input("Enter New Task:")
@@ -44,16 +43,9 @@ def update_task():
             print("New-Task cannot be empty!")
 
         else:
-            for task in tasks:
-                if task.lower() == old_task.lower():
-                    index = tasks.index(task)
-                    tasks[index] = new_task
-                    print("Task updated successfully!")
-                    break
-
-            else:
-                print("Task not found.")
-
+            tasks[task_number - 1] = new_task
+            print("Task Updated Successfully!")
+            
 def delete_task():
     delete_task = input("Enter Task to Delete.")
     if not delete_task:
@@ -95,4 +87,4 @@ while True:
         break      
 
     else:
-        print("Invalid Choice.")    
+        print("Invalid Choice! Please choose Between 1 to 5 number.")    
