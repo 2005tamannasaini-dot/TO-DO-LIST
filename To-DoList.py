@@ -50,16 +50,18 @@ def delete_task():
     if not tasks:
         print("Tasks Not Found .")
         return
-    
-    task_number = int(input("Enter Task Number to Delete:"))
-    if task_number < 1 or task_number > len(tasks):
-        print("Invalid ! delete Number task")  
-             
-    else:
-        tasks.pop(task_number - 1)                        
-        print("Task Deleted successfully!")
-                  
 
+    try:
+        task_number = int(input("Enter Task Number to Delete:"))
+        if task_number < 1 or task_number > len(tasks):
+            print("Invalid ! delete Number task")  
+                
+        else:
+            tasks.pop(task_number - 1)                        
+            print("Task Deleted successfully!")
+                    
+    except ValueError:
+        print("ValueError! Please choose only valid Number.")
 
 while True:  
     show_menu() 
