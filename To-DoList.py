@@ -57,9 +57,16 @@ def delete_task():
             print("Invalid ! delete Number task")  
                 
         else:
-            tasks.pop(task_number - 1)                        
-            print("Task Deleted successfully!")
-                    
+            choose = input("confirm! Delete This Task(yes/no):").lower()
+            if choose == "yes":
+                tasks.pop(task_number - 1)                        
+                print("Task Deleted successfully!")
+                
+            elif choose == "no":
+                print("Task deletion cancelled.")           
+
+            else:
+                print("Please! choose input yes or no.")    
     except ValueError:
         print("ValueError! Please choose only valid Number.")
 
