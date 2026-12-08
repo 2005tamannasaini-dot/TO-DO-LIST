@@ -39,21 +39,24 @@ def update_task():
             print("Invalid! Update Number task.")   
 
         else:   
-            choose = input("confirm! Update This Task(yes/no):").lower() 
-            if choose == "yes":
-                new_task = input("Enter New Task:")
-                if not new_task:
-                    print("New-Task cannot be empty!")
+            while True:
+                choose = input("confirm! Update This Task(yes/no):").lower() 
+                if choose == "yes":
+                    new_task = input("Enter New Task:")
+                    if not new_task:
+                        print("New-Task cannot be empty!")
+
+                    else:
+                        tasks[task_number - 1] = new_task
+                        print("Task Updated Successfully!")
+                        break
+
+                elif choose == "no":
+                    print("Task update cancelled.")           
+                    break
 
                 else:
-                    tasks[task_number - 1] = new_task
-                    print("Task Updated Successfully!")
-
-            elif choose == "no":
-                print("Task update cancelled.")           
-        
-            else:
-                print("Please! choose input yes or no.")             
+                    print("Please! choose input yes or no.")             
                 
     except ValueError:
             print("ValueError! Please choose only valid Number.")
