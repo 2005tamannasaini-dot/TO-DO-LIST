@@ -15,9 +15,13 @@ def add_task():
     if not task:
         print("Task cannot be empty!")
 
-    else:    
-        tasks.append(task)
-        print("Task Added Successfully.")
+    else: 
+        if task in tasks:
+            print("Duplicate Task! Task already exists.") 
+
+        else:      
+            tasks.append(task)
+            print("Task Added Successfully.")
 
 def view_task():
     if not tasks:
