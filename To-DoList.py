@@ -11,12 +11,12 @@ def show_menu():
     print("5. EXIT")
  
 def add_task():
-    task = input("Enter a Add Task:")
+    task = input("Enter a Add Task:").lower()
     if not task:
         print("Task cannot be empty!")
 
     else: 
-        if task in tasks:
+        if any(t.lower() == task.lower() for t in tasks):
             print("Duplicate Task! Task already exists.") 
 
         else:      
