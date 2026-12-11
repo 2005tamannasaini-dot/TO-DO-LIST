@@ -11,7 +11,7 @@ def show_menu():
     print("5. EXIT")
  
 def add_task():
-    task = input("Enter a Add Task:").lower()
+    task = input("Enter a Add Task:").lower().strip()
     if not task:
         print("Task cannot be empty!")
 
