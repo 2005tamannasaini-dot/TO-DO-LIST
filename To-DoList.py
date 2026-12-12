@@ -46,14 +46,25 @@ def update_task():
             while True:
                 choose = input("confirm! Update This Task(yes/no):").lower() 
                 if choose == "yes":
-                    new_task = input("Enter New Task:")
+                    new_task = input("Enter New Task:").lower().strip()
                     if not new_task:
                         print("New-Task cannot be empty!")
 
                     else:
-                        tasks[task_number - 1] = new_task
-                        print("Task Updated Successfully!")
-                        break
+                        duplicate = False
+
+                        for index, task in enumerate(tasks, start=1):
+                            if index != task_number:
+                                if task.lower() == new_task.lower():
+                                    duplicate = True
+
+                        if duplicate:
+                            print("Duplicate Task! Task already exists.")
+
+                        else:
+                            tasks[task_number - 1] = new_task
+                            print("Task Updated Successfully!")
+                            break
 
                 elif choose == "no":
                     print("Task update cancelled.")           
