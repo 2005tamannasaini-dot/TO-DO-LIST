@@ -61,6 +61,9 @@ def update_task():
                         if duplicate:
                             print("Duplicate Task! Task already exists.")
 
+                        elif tasks[task_number - 1] == new_task:
+                            print("Task name is unchanged.")
+
                         else:
                             tasks[task_number - 1] = new_task
                             print("Task Updated Successfully!")
