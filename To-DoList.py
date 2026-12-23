@@ -57,6 +57,7 @@ def update_task():
                             if index != task_number:
                                 if task.lower() == new_task.lower():
                                     duplicate = True
+                                    break
 
                         if duplicate:
                             print("Duplicate Task! Task already exists.")
@@ -82,7 +83,7 @@ def update_task():
             
 def delete_task():
     if not tasks:
-        print("Tasks Not Found .")
+        print("Tasks Not Found.")
         return
 
     try:
@@ -109,7 +110,7 @@ def delete_task():
 while True:  
     show_menu() 
   
-    choice = input("Enter Your Choice:")
+    choice = input("Enter Your Choice:").strip()
 
     if choice == "1":
         add_task()
